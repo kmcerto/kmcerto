@@ -238,7 +238,7 @@ html.reveal-ativo .revelar.revelado{opacity:1;transform:translateX(0)}
           btn.disabled=true;st.textContent='Carregando o vídeo...';
           try{
             var partes=[];
-            for(var i=1;i<=12;i++)partes.push('play-protect-video.mp4.b64.parte'+String(i).padStart(3,'0'));
+            for(var i=1;i<=12;i++)partes.push('play-protect-video-v2.mp4.b64.parte'+String(i).padStart(3,'0'));
             var textos=await Promise.all(partes.map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.text();});}));
             var bin=atob(textos.join('')),bytes=new Uint8Array(bin.length);
             for(var j=0;j<bin.length;j++)bytes[j]=bin.charCodeAt(j);
